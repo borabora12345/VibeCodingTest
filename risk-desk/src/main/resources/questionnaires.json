@@ -1,0 +1,560 @@
+[
+  {
+    "id": "privacy",
+    "revision": 0,
+    "draft": null,
+    "versions": [
+      {
+        "number": 1,
+        "name": "Data privacy assessment",
+        "trigger": "PERSONAL_DATA",
+        "questions": [
+          {
+            "id": "retention",
+            "title": "Personal data retention",
+            "description": "Personal information remains available longer than the documented business or legal need.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "collection",
+            "title": "Data minimization",
+            "description": "The product collects fields or events that are unnecessary for its stated purpose.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "permissions",
+            "title": "Privileged access",
+            "description": "Support or engineering staff can see personal information beyond their job needs.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "deletion",
+            "title": "Account deletion",
+            "description": "Account closure fails to remove personal data from downstream systems and exports.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "transfer",
+            "title": "Cross-border data transfers",
+            "description": "Personal data moves to a jurisdiction without the required safeguards.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "lineage",
+            "title": "Data lineage",
+            "description": "Teams cannot identify where personal data originated or which systems receive it.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "tracking",
+            "title": "Device and activity tracking",
+            "description": "Analytics or device identifiers allow activity to be linked to individuals.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "test-data",
+            "title": "Production data in testing",
+            "description": "Real personal information enters development, testing, or demonstration environments.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "notice",
+            "title": "Consumer privacy notices",
+            "description": "Customers receive incomplete or unclear explanations of how the product uses their information.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "consent",
+            "title": "Consent and withdrawal",
+            "description": "The product relies on consent but cannot capture, record, or honor its withdrawal.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "legal-basis",
+            "title": "Lawful basis",
+            "description": "The purposes for processing lack a documented and appropriate lawful basis.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "rights",
+            "title": "Data subject requests",
+            "description": "Requests to access, correct, or delete information are missed or answered late.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "children",
+            "title": "Children’s privacy",
+            "description": "The product collects or processes information about children without required protections.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "marketing",
+            "title": "Marketing preferences",
+            "description": "Marketing communications fail to respect customer preferences or local opt-in rules.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "vendor-contract",
+            "title": "Processor agreements",
+            "description": "A service provider processes personal information without appropriate contract terms.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "disclosure",
+            "title": "Third-party disclosures",
+            "description": "Sharing information with partners exceeds the scope communicated to customers.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "incident",
+            "title": "Privacy incident response",
+            "description": "The team cannot detect, escalate, or contain an incident involving personal information.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "backup",
+            "title": "Backup exposure",
+            "description": "Backup copies retain sensitive information without appropriate access or retention controls.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "supplier",
+            "title": "Supplier concentration",
+            "description": "A critical data service depends on a single provider with limited continuity options.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "profiling",
+            "title": "Customer profiling",
+            "description": "Customer segmentation or automated profiling can lead to unfair or unexpected outcomes.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "export",
+            "title": "Bulk export misuse",
+            "description": "Staff or integrations can export large volumes of customer records without detection.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "identity",
+            "title": "Identity verification errors",
+            "description": "Verification errors expose account data to someone other than the account holder.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "encryption",
+            "title": "Data protection in transit and storage",
+            "description": "Customer information can be read if storage media or network traffic is exposed.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "monitoring",
+            "title": "Control monitoring gaps",
+            "description": "Privacy controls can fail without detection because ownership or monitoring is unclear.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          }
+        ],
+        "publishedAt": "2026-12-07T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "payments",
+    "revision": 0,
+    "draft": null,
+    "versions": [
+      {
+        "number": 1,
+        "name": "Payments assessment",
+        "trigger": "PAYMENTS",
+        "questions": [
+          {
+            "id": "fraud",
+            "title": "Payment fraud exposure",
+            "description": "Unauthorized or manipulated transactions create losses for customers or the company.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "duplicates",
+            "title": "Duplicate charges",
+            "description": "Retries, timeouts, or repeated taps result in charging the customer more than once.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "settlement",
+            "title": "Settlement delays",
+            "description": "Funds arrive late or cannot be reconciled with payments recorded by the product.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "recovery",
+            "title": "Payment outage recovery",
+            "description": "A provider outage leaves payment state unclear or prevents timely customer resolution.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "limits",
+            "title": "Transaction limits",
+            "description": "Missing or poorly tuned limits allow transactions outside the product’s risk tolerance.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "refund",
+            "title": "Refund abuse",
+            "description": "Refund flows can be exploited to move funds or create financial losses.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "chargeback",
+            "title": "Chargeback handling",
+            "description": "Evidence or response deadlines are missed during payment disputes.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "merchant",
+            "title": "Merchant or partner failure",
+            "description": "A merchant fails to deliver goods or services after collecting customer payments.",
+            "owner": "Risk",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "disclosures",
+            "title": "Payment disclosures",
+            "description": "Fees, timing, or cancellation terms are unclear before a customer authorizes payment.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "recurring",
+            "title": "Recurring payment consent",
+            "description": "Customers are enrolled in repeat payments without clear and recorded consent.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "complaints",
+            "title": "Payment complaints",
+            "description": "Complaints are routed incorrectly or handled outside applicable timelines.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "refund-terms",
+            "title": "Refund terms",
+            "description": "Refund eligibility, amount, and timing are communicated inaccurately.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "receipts",
+            "title": "Receipts and records",
+            "description": "Customers cannot obtain a complete and accurate record of their transactions.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "authentication",
+            "title": "Customer authentication",
+            "description": "Payment flows bypass required customer verification or use exemptions incorrectly.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "jurisdiction",
+            "title": "Payments market restrictions",
+            "description": "The product handles transactions in markets where its activities are restricted.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "vendor-oversight",
+            "title": "Payment provider oversight",
+            "description": "The business lacks evidence that payment providers meet contractual and regulatory obligations.",
+            "owner": "Compliance",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "card-data",
+            "title": "Card data exposure",
+            "description": "Payment card details are stored or transmitted outside the intended protected boundary.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "tokens",
+            "title": "Payment token lifecycle",
+            "description": "Revoked or expired payment tokens remain usable or accessible.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "logs",
+            "title": "Sensitive payment logs",
+            "description": "Logs or error reports expose customer identifiers or payment information.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "reconciliation",
+            "title": "Reconciliation data quality",
+            "description": "Incomplete or inconsistent records prevent accurate reconciliation of payment events.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "currency",
+            "title": "Currency and rounding errors",
+            "description": "Amount calculations differ across systems or display the wrong currency.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": true,
+              "inherent": "Medium",
+              "residual": "Low"
+            }
+          },
+          {
+            "id": "access",
+            "title": "Payment operations access",
+            "description": "Staff permissions allow unauthorized changes to payment or refund records.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "event-order",
+            "title": "Payment event ordering",
+            "description": "Late or out-of-order provider events overwrite the correct transaction state.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          },
+          {
+            "id": "data-sharing",
+            "title": "Payment data sharing",
+            "description": "Integrations expose more transaction information than partners need to perform their role.",
+            "owner": "Data",
+            "defaults": {
+              "applicable": false,
+              "inherent": null,
+              "residual": null
+            }
+          }
+        ],
+        "publishedAt": "2026-12-07T00:00:00Z"
+      }
+    ]
+  }
+]

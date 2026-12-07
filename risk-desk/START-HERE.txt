@@ -1,0 +1,10 @@
+Risk Desk
+
+Quick start (Java 21 required)
+
+  java -jar risk-desk.jar
+
+Then open http://localhost:3000 in your browser.
+
+Read README.md for source build commands and the demo walkthrough.
+The first run creates a local data directory with fictional demo records.
