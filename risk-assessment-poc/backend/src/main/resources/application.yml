@@ -1,0 +1,12 @@
+server:
+  address: ${RISK_BIND_ADDRESS:127.0.0.1}
+  port: ${RISK_PORT:8080}
+spring:
+  datasource:
+    url: ${RISK_DATABASE_URL:jdbc:postgresql://127.0.0.1:5432/risk_assessment}
+    username: ${RISK_DATABASE_USER:risk}
+    password: ${RISK_DATABASE_PASSWORD:risk-local}
+  flyway:
+    enabled: true
+app:
+  demo-password: ${RISK_DEMO_PASSWORD:password}
