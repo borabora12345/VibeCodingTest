@@ -1,0 +1,714 @@
+{
+  "templateSetId": "consumer-product-global",
+  "version": 4,
+  "scope": "GLOBAL",
+  "status": "illustrative",
+  "categorySets": {
+    "productProvider": {
+      "COMPANY_ONLY": "Our company, with no third-party suppliers",
+      "COMPANY_WITH_SUPPLIERS": "Our company, with third-party suppliers",
+      "PARTNER": "A partner",
+      "BOTH": "Our company and a partner"
+    },
+    "yesNo": {
+      "YES": "Yes",
+      "NO": "No"
+    },
+    "confidentiality": {
+      "PUBLIC": "Public",
+      "INTERNAL": "Internal",
+      "CONFIDENTIAL": "Confidential",
+      "RESTRICTED": "Restricted"
+    },
+    "applicability": {
+      "APPLICABLE": "Applicable",
+      "NOT_APPLICABLE": "Not applicable"
+    },
+    "riskRating": {
+      "LOW": "Low",
+      "MEDIUM": "Medium",
+      "HIGH": "High"
+    },
+    "personalData": {
+      "NONE": "No personal data",
+      "STANDARD": "Personal data, with no sensitive personal data",
+      "SENSITIVE": "Sensitive personal data"
+    },
+    "technology": {
+      "NONE": "None of these",
+      "AI": "AI used to deliver or operate the product",
+      "AUTOMATED_DECISIONS": "Automated decisions affecting customers",
+      "CRITICAL_IT": "IT service critical to product delivery"
+    }
+  },
+  "scopingQuestionnaire": {
+    "id": "consumer-product-scoping",
+    "version": 2,
+    "questions": [
+      {
+        "id": "CQ-01",
+        "prompt": "Who provides the product and does it rely on suppliers?",
+        "type": "singleChoice",
+        "categorySet": "productProvider",
+        "required": true,
+        "source": "requester"
+      },
+      {
+        "id": "CQ-04",
+        "prompt": "What is the highest confidentiality of data the product uses?",
+        "type": "singleChoice",
+        "categorySet": "confidentiality",
+        "required": true,
+        "source": "requester"
+      },
+      {
+        "id": "CQ-05",
+        "prompt": "What kind of personal data does the product use?",
+        "type": "singleChoice",
+        "categorySet": "personalData",
+        "required": true,
+        "source": "requester"
+      },
+      {
+        "id": "CQ-06",
+        "prompt": "Which technologies does the product use or depend on?",
+        "type": "multipleChoice",
+        "categorySet": "technology",
+        "required": true,
+        "source": "requester",
+        "exclusiveOptions": [
+          "NONE"
+        ]
+      },
+      {
+        "id": "CQ-07",
+        "prompt": "Could the product reasonably attract adverse media coverage?",
+        "type": "singleChoice",
+        "categorySet": "yesNo",
+        "required": true,
+        "source": "requester"
+      }
+    ],
+    "assessmentTriggers": [
+      {
+        "id": "CR-01",
+        "questionId": "CQ-01",
+        "anyOf": [
+          "COMPANY_WITH_SUPPLIERS",
+          "PARTNER",
+          "BOTH"
+        ],
+        "assessmentTypeId": "TP"
+      },
+      {
+        "id": "CR-04",
+        "questionId": "CQ-04",
+        "anyOf": [
+          "CONFIDENTIAL",
+          "RESTRICTED"
+        ],
+        "assessmentTypeId": "TO"
+      },
+      {
+        "id": "CR-05",
+        "questionId": "CQ-05",
+        "anyOf": [
+          "STANDARD",
+          "SENSITIVE"
+        ],
+        "assessmentTypeId": "DP"
+      },
+      {
+        "id": "CR-06",
+        "questionId": "CQ-06",
+        "anyOf": [
+          "AI",
+          "AUTOMATED_DECISIONS",
+          "CRITICAL_IT"
+        ],
+        "assessmentTypeId": "TO"
+      },
+      {
+        "id": "CR-07",
+        "questionId": "CQ-07",
+        "anyOf": [
+          "YES"
+        ],
+        "assessmentTypeId": "TP"
+      }
+    ]
+  },
+  "assessmentResponseTemplate": {
+    "riskRatingOrder": [
+      "LOW",
+      "MEDIUM",
+      "HIGH"
+    ],
+    "fields": [
+      {
+        "id": "applicability",
+        "label": "Applicable?",
+        "type": "singleChoice",
+        "categorySet": "applicability",
+        "required": true
+      },
+      {
+        "id": "optOutRationale",
+        "label": "Reason for not applicable",
+        "type": "text",
+        "requiredWhen": {
+          "defaultApplicable": true,
+          "applicability": "NOT_APPLICABLE"
+        }
+      },
+      {
+        "id": "inherentRating",
+        "label": "Inherent risk",
+        "type": "singleChoice",
+        "categorySet": "riskRating",
+        "requiredWhen": {
+          "applicability": "APPLICABLE"
+        }
+      },
+      {
+        "id": "inherentRationale",
+        "label": "Inherent risk rationale",
+        "type": "text",
+        "requiredWhen": {
+          "applicability": "APPLICABLE"
+        }
+      },
+      {
+        "id": "existingControls",
+        "label": "Existing controls and mitigations",
+        "type": "text"
+      },
+      {
+        "id": "residualRating",
+        "label": "Residual risk",
+        "type": "singleChoice",
+        "categorySet": "riskRating",
+        "requiredWhen": {
+          "applicability": "APPLICABLE"
+        }
+      }
+    ],
+    "residualRatingRules": {
+      "maximum": "inherentRating",
+      "equalToInherentWhenNoControls": true,
+      "highlightAbove": "LOW",
+      "highlightColor": "red"
+    }
+  },
+  "riskAssessments": [
+    {
+      "id": "TP",
+      "title": "Third-party and Conduct Risk",
+      "version": 4,
+      "rows": [
+        {
+          "id": "TP-01",
+          "ownerFunction": "Compliance",
+          "name": "Partner authorisation",
+          "description": "The partner may lack the permissions needed to offer or service the product in its market.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-02",
+          "ownerFunction": "Compliance",
+          "name": "Outsourcing oversight",
+          "description": "The company may be unable to inspect outsourced work or obtain evidence that the supplier meets its obligations.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-03",
+          "ownerFunction": "Compliance",
+          "name": "Conflicts of interest",
+          "description": "Incentives or commercial relationships may cause a partner to put its interests ahead of customers.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TP-04",
+          "ownerFunction": "Compliance",
+          "name": "Sales disclosures",
+          "description": "Product terms, exclusions or costs may be presented inaccurately or too late for customers to make an informed choice.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-05",
+          "ownerFunction": "Compliance",
+          "name": "Complaints ownership",
+          "description": "Customers may face delays or inconsistent answers if complaint responsibilities are unclear between parties.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-06",
+          "ownerFunction": "Compliance",
+          "name": "Subcontractor oversight",
+          "description": "Subcontracting terms may obscure who performs critical work or prevent meaningful oversight.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TP-07",
+          "ownerFunction": "Data Protection",
+          "name": "Data-sharing responsibilities",
+          "description": "The company and supplier may have unclear responsibilities for personal data exchanged while providing the product.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-08",
+          "ownerFunction": "Data Protection",
+          "name": "Supplier data minimisation",
+          "description": "A supplier may collect or receive personal data beyond what it needs to perform its work.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-09",
+          "ownerFunction": "Data Protection",
+          "name": "Supplier data transfers",
+          "description": "A supplier may move personal data to a new country without the safeguards needed for that transfer.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TP-10",
+          "ownerFunction": "Data Protection",
+          "name": "Supplier data retention",
+          "description": "The supplier may retain customer records after the agreed retention period or after the contract ends.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TP-11",
+          "ownerFunction": "Data Protection",
+          "name": "Supplier incident notification",
+          "description": "Delayed notification from a supplier could prevent timely containment and handling of a personal data incident.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-12",
+          "ownerFunction": "Data Protection",
+          "name": "Supplier support for individual rights",
+          "description": "The supplier may be unable to find, correct or remove customer data when the company responds to a request.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TP-13",
+          "ownerFunction": "ORM",
+          "name": "Supplier service levels",
+          "description": "A claims or service provider may miss response and resolution targets, leaving customers without timely support.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-14",
+          "ownerFunction": "ORM",
+          "name": "Supplier concentration",
+          "description": "Dependence on one supplier may leave the company without a suitable alternative if its service deteriorates.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-15",
+          "ownerFunction": "ORM",
+          "name": "Supplier continuity",
+          "description": "A serious outage at the supplier could interrupt claims or other customer services for an extended period.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TP-16",
+          "ownerFunction": "ORM",
+          "name": "Supplier exit readiness",
+          "description": "The company could struggle to move data, work in progress or services to a replacement provider.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TP-17",
+          "ownerFunction": "ORM",
+          "name": "Supplier financial distress",
+          "description": "Financial difficulty at a supplier could interrupt contracted services or force an abrupt exit.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TP-18",
+          "ownerFunction": "ORM",
+          "name": "Supplier surge capacity",
+          "description": "The supplier may be unable to handle seasonal peaks or a sudden increase in customer demand.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TP-19",
+          "ownerFunction": "ORM",
+          "name": "Supplier performance reporting",
+          "description": "Incomplete reports may conceal missed targets or emerging problems until customers are affected.",
+          "defaultInherentRiskLevel": "LOW",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TP-20",
+          "ownerFunction": "ORM",
+          "name": "Supplier fraud controls",
+          "description": "Weak checks by the supplier may allow fraudulent claims or transactions to go undetected.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        }
+      ]
+    },
+    {
+      "id": "DP",
+      "title": "Data Protection",
+      "version": 4,
+      "rows": [
+        {
+          "id": "DP-01",
+          "ownerFunction": "Data Protection",
+          "name": "Purpose of processing",
+          "description": "Personal data may be collected or reused for a purpose customers would not reasonably expect.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-02",
+          "ownerFunction": "Data Protection",
+          "name": "Grounds for processing",
+          "description": "The company may be unable to justify processing the personal data needed for this product.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-03",
+          "ownerFunction": "Data Protection",
+          "name": "Sensitive data handling",
+          "description": "Sensitive personal data may be processed without the additional safeguards that its use requires.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-04",
+          "ownerFunction": "Data Protection",
+          "name": "Data minimisation",
+          "description": "Forms or integrations may request more personal data than the product needs.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-05",
+          "ownerFunction": "Data Protection",
+          "name": "Privacy information",
+          "description": "Customers may not receive a clear and timely explanation of how their data is used.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-06",
+          "ownerFunction": "Data Protection",
+          "name": "Individual rights handling",
+          "description": "Processes may fail to identify or respond to requests about a customer's personal data.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-07",
+          "ownerFunction": "Data Protection",
+          "name": "Retention and deletion",
+          "description": "Personal data may remain in active systems beyond the approved retention period.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-08",
+          "ownerFunction": "Data Protection",
+          "name": "Personal data transfers",
+          "description": "Personal data may move across borders without the safeguards appropriate to the destination and parties.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        },
+        {
+          "id": "DP-09",
+          "ownerFunction": "InfoSec",
+          "name": "Access to personal data",
+          "description": "Employees or contractors may have wider access to personal data than their roles require.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-10",
+          "ownerFunction": "InfoSec",
+          "name": "Protection of stored personal data",
+          "description": "Personal data stored by the product may be exposed if underlying storage is compromised.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-11",
+          "ownerFunction": "InfoSec",
+          "name": "Secure data exchange",
+          "description": "Files or messages containing personal data may be intercepted or sent to the wrong recipient.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-12",
+          "ownerFunction": "InfoSec",
+          "name": "Access auditability",
+          "description": "Incomplete records may make it difficult to establish who viewed or changed sensitive records.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-13",
+          "ownerFunction": "InfoSec",
+          "name": "Live data in test environments",
+          "description": "Teams may use identifiable customer records in less protected development or test environments.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        },
+        {
+          "id": "DP-14",
+          "ownerFunction": "InfoSec",
+          "name": "Personal data breach detection",
+          "description": "A disclosure or unusual access pattern may go undetected, delaying investigation and containment.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        },
+        {
+          "id": "DP-15",
+          "ownerFunction": "ORM",
+          "name": "Customer identity verification",
+          "description": "Staff may disclose or change personal data for someone whose identity has not been verified.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-16",
+          "ownerFunction": "ORM",
+          "name": "Manual exports",
+          "description": "Uncontrolled copies of personal data may be retained in spreadsheets, downloads, or shared folders.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-17",
+          "ownerFunction": "ORM",
+          "name": "Data accuracy",
+          "description": "Incorrect customer data may persist across systems and affect product servicing or decisions.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "DP-18",
+          "ownerFunction": "ORM",
+          "name": "Consent preference handling",
+          "description": "Customer preferences may not be recorded or applied consistently across channels.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": false
+        },
+        {
+          "id": "DP-19",
+          "ownerFunction": "ORM",
+          "name": "Physical customer records",
+          "description": "Paper or other physical records may be lost, mishandled, or discarded insecurely.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": false
+        },
+        {
+          "id": "DP-20",
+          "ownerFunction": "ORM",
+          "name": "Misrouted customer communications",
+          "description": "Incorrect addresses or attachment handling may disclose one customer's data to another person.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        }
+      ]
+    },
+    {
+      "id": "TO",
+      "title": "Technology and Operational Risk",
+      "version": 3,
+      "rows": [
+        {
+          "id": "TO-01",
+          "ownerFunction": "InfoSec",
+          "name": "Privileged access",
+          "description": "Administrative access may be excessive or poorly controlled, allowing unauthorised changes to critical systems.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-02",
+          "ownerFunction": "InfoSec",
+          "name": "Software vulnerabilities",
+          "description": "Known weaknesses in software components may remain unresolved when the product goes live.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-03",
+          "ownerFunction": "InfoSec",
+          "name": "Exposure of secrets",
+          "description": "Credentials, API keys, or certificates may be exposed or remain valid longer than intended.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-04",
+          "ownerFunction": "InfoSec",
+          "name": "Integration security",
+          "description": "Interfaces with other systems may accept unauthorised calls or expose sensitive product data.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-05",
+          "ownerFunction": "InfoSec",
+          "name": "Security monitoring",
+          "description": "Relevant events may go unrecorded or unreviewed, delaying response to suspicious activity.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-06",
+          "ownerFunction": "InfoSec",
+          "name": "AI data disclosure",
+          "description": "An AI feature may reveal confidential information through responses, telemetry, or inputs shared with its provider.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TO-07",
+          "ownerFunction": "InfoSec",
+          "name": "Abuse of AI inputs",
+          "description": "Untrusted inputs may cause the AI feature to ignore intended restrictions or act on inappropriate instructions.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TO-08",
+          "ownerFunction": "ITRisk",
+          "name": "Service availability",
+          "description": "A failure in a critical component may make the product unavailable to customers.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-09",
+          "ownerFunction": "ITRisk",
+          "name": "Recovery readiness",
+          "description": "Recovery procedures may fail to restore critical services and data within acceptable times.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-10",
+          "ownerFunction": "ITRisk",
+          "name": "Change and release failure",
+          "description": "A software or configuration release may introduce a defect without a reliable rollback path.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-11",
+          "ownerFunction": "ITRisk",
+          "name": "Capacity and performance",
+          "description": "The service may slow down or fail under expected peak demand.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-12",
+          "ownerFunction": "ITRisk",
+          "name": "System dependency failure",
+          "description": "A dependent service or integration may stop working and disrupt a key product function.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-13",
+          "ownerFunction": "ITRisk",
+          "name": "Data integrity",
+          "description": "Processing or synchronisation failures may leave transactions incomplete, duplicated, or inconsistent.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-14",
+          "ownerFunction": "ITRisk",
+          "name": "Unsupported technology",
+          "description": "A critical component may lose vendor support or security updates during the product lifetime.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TO-15",
+          "ownerFunction": "ORM",
+          "name": "Manual fallback readiness",
+          "description": "Staff may be unable to continue essential activities safely while automated services are unavailable.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-16",
+          "ownerFunction": "ORM",
+          "name": "Operational handover",
+          "description": "Support teams may lack the ownership, procedures, or training needed to run the product.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-17",
+          "ownerFunction": "ORM",
+          "name": "Incident escalation",
+          "description": "Teams may fail to identify the severity of a service incident or escalate it to the right people.",
+          "defaultInherentRiskLevel": "MEDIUM",
+          "defaultApplicable": true
+        },
+        {
+          "id": "TO-18",
+          "ownerFunction": "ORM",
+          "name": "Automated decision errors",
+          "description": "Incorrect automated decisions may deny service, impose incorrect terms, or otherwise harm customers.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TO-19",
+          "ownerFunction": "ORM",
+          "name": "Unfair AI outcomes",
+          "description": "An AI-supported process may produce systematically worse outcomes for some groups of customers.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        },
+        {
+          "id": "TO-20",
+          "ownerFunction": "ORM",
+          "name": "Missing human oversight",
+          "description": "Staff may be unable to detect, review, or override inappropriate automated or AI-supported outcomes.",
+          "defaultInherentRiskLevel": "HIGH",
+          "defaultApplicable": false
+        }
+      ]
+    }
+  ],
+  "riskRowOwnerFunctions": [
+    "NFR",
+    "Compliance",
+    "ORM",
+    "Data Protection",
+    "InfoSec",
+    "ITRisk"
+  ]
+}
